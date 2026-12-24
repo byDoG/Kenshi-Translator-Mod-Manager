@@ -1,22 +1,27 @@
-name: Test KenshiTranslator.bin
+name: Kenshi Translator source tests
 
 on:
   workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main, test-v1.4.0-smartsort]
 
 jobs:
-  test-bin:
-    runs-on: ubuntu-latest
+  source-tests:
+    runs-on: ubuntu-22.04
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Verify binary exists
-        run: ls -lh "KenshiTranslav1.4 Win+SteamDeck/prog/"
-
-      - name: Check hash
-        run: sha256sum "KenshiTranslav1.4 Win+SteamDeck/prog/KenshiTranslator.bin"
-
-      - name: Run test (Python fallback)
+      - uses: actions/checkout@v4
+      - name: Install Tkinter for source tests
+        run: sudo apt-get update && sudo apt-get install -y python3-tk
+      - name: Check Python source and Linux build script
         run: |
-          file "KenshiTranslav1.4 Win+SteamDeck/prog/KenshiTranslator.bin" || true
-          echo "Binary test finished"
+          python3 -c 'import tkinter; print(tkinter.TkVersion)'
+          python3 -m compileall -q 'KenshiTranslator-v1.4 Win+SteamDeck/prog'
+          bash -n 'KenshiTranslator-v1.4 Win+SteamDeck/prog/build_linux.sh'
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Inspect existing legacy Linux binary (not a runtime test)
+        run: |
+          file 'KenshiTranslator-v1.4 Win+SteamDeck/prog/KenshiTranslator.bin'
+          sha256sum 'KenshiTranslator-v1.4 Win+SteamDeck/prog/KenshiTranslator.bin'
+          echo 'The legacy BIN needs a Tkinter-enabled rebuild before release.'
