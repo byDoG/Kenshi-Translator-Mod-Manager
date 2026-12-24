@@ -23,6 +23,7 @@ Kenshi Translator & Mod Manager works with locally installed mods and Steam Work
 
 ### Downloads
 
+- **Use the Windows test files in the current repository or Steam Workshop.** The old GitHub release `v1.4` is obsolete and should not be downloaded.
 - [Windows EXE](KenshiTranslator/prog/KenshiTranslator.exe) (update an existing installation).
 - [Windows SHA256](KenshiTranslator/prog/v1.4.0-win.hash.txt). For a clean installation, download the repository ZIP from the green Code button and extract the `KenshiTranslator` folder into `Kenshi/mods`.
 

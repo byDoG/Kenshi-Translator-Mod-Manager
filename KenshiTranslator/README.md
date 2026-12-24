@@ -23,8 +23,9 @@ Kenshi Translator & Mod Manager works with locally installed mods and Steam Work
 
 ### Downloads
 
-- [Windows EXE](KenshiTranslator/prog/KenshiTranslator.exe) (update an existing installation).
-- [Windows SHA256](KenshiTranslator/prog/v1.4.0-win.hash.txt). For a clean installation, download the repository ZIP from the green Code button and extract the `KenshiTranslator` folder into `Kenshi/mods`.
+- **Use the Windows test files in the current repository or Steam Workshop.** The old GitHub release `v1.4` is obsolete and should not be downloaded.
+- [Windows EXE](prog/KenshiTranslator.exe) (update an existing installation).
+- [Windows SHA256](prog/v1.4.0-win.hash.txt). For a clean installation, download the repository ZIP from the green Code button and extract the `KenshiTranslator` folder into `Kenshi/mods`.
 
 ### Installation and updating
 
@@ -52,7 +53,7 @@ Category priorities are preferences; declared dependencies take precedence. Cycl
 - **Steam Deck / Linux:** the outdated `.bin` had a missing `tkinter` dependency and has been removed from the current release to avoid misleading users. No verified Steam Deck binary is currently available. `prog/build_linux.sh` is provided for a new build, and the GitHub Actions workflow offers a manual Linux build and smoke test. Steam Deck hardware testing is still needed.
 - Report problems with game launching or sorting in the Workshop comments. Include the relevant diagnostic log and your platform, with personal paths redacted if necessary.
 
-File integrity: check `prog/v1.4.0-win.hash.txt` against the Windows executable. See [repository LICENSE](LICENSE) and [distribution license](KenshiTranslator/prog/LICENSE.md). Their existing terms are unchanged.
+File integrity: check `prog/v1.4.0-win.hash.txt` against the Windows executable. See [repository LICENSE](https://github.com/byDoG/Kenshi-Translator-Mod-Manager/blob/main/LICENSE) and [distribution license](prog/LICENSE.md). Their existing terms are unchanged.
 
 ---
 
@@ -86,4 +87,4 @@ Kenshi Translator & Mod Manager работает с локальными мод�
 - **Steam Deck / Linux:** старый BIN с отсутствующим `tkinter` удалён из актуальной версии, чтобы не вводить пользователей в заблуждение. Проверенной сборки для Steam Deck пока нет. Для новой сборки предоставлен `prog/build_linux.sh`, также можно запустить тестовую Linux-сборку в GitHub Actions. Требуется проверка на Steam Deck.
 - Сообщайте о проблемах запуска и сортировки в комментариях Steam Workshop; при необходимости приложите соответствующий журнал и укажите платформу. Личные пути можно скрыть.
 
-Подлинность EXE проверяется по `prog/v1.4.0-win.hash.txt`. Лицензии: [LICENSE](LICENSE) и [лицензия дистрибутива](KenshiTranslator/prog/LICENSE.md). Условия не изменены.
+Подлинность EXE проверяется по `prog/v1.4.0-win.hash.txt`. Лицензии: [LICENSE](https://github.com/byDoG/Kenshi-Translator-Mod-Manager/blob/main/LICENSE) и [лицензия дистрибутива](prog/LICENSE.md). Условия не изменены.
