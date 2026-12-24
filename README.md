@@ -1,6 +1,6 @@
 # Kenshi Translator & Mod Manager
 
-**Version:** v1.4.0 — Windows Test Update (2026-12-24)  
+**Version:** v1.4.1 — Windows Test Update (2026-12-24)  
 **Author:** D0G911  
 **Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3572656370  
 **Nexus Mods:** https://www.nexusmods.com/kenshi/mods/1754  
@@ -49,7 +49,7 @@ Category priorities are preferences; declared dependencies take precedence. Cycl
 
 ### Testing and platform status
 
-- **Windows:** 34 automated launch and sorting tests passed; the previous launch fix was successfully tried by the author. The updated sorting build is for public testing.
+- **Windows:** 34 automated launch and sorting tests passed; the previous launch fix was successfully tried. The updated sorting build is for public testing.
 - **Steam Deck / Linux:** the outdated `.bin` had a missing `tkinter` dependency and has been removed from the current release to avoid misleading users. No verified Steam Deck binary is currently available. `prog/build_linux.sh` is provided for a new build, and the GitHub Actions workflow offers a manual Linux build and smoke test. Steam Deck hardware testing is still needed.
 - Report problems with game launching or sorting in the Workshop comments. Include the relevant diagnostic log and your platform, with personal paths redacted if necessary.
 
@@ -83,7 +83,7 @@ Kenshi Translator & Mod Manager работает с локальными мод�
 
 ### Тестирование и платформы
 
-- **Windows:** пройдены 34 автоматических теста запуска и сортировки. Автор проверил предыдущую версию исправления запуска; новая сортировка предназначена для публичного тестирования.
+- **Windows:** пройдены 34 автоматических теста запуска и сортировки. Проверил предыдущую версию исправления запуска; новая сортировка предназначена для публичного тестирования.
 - **Steam Deck / Linux:** старый BIN с отсутствующим `tkinter` удалён из актуальной версии, чтобы не вводить пользователей в заблуждение. Проверенной сборки для Steam Deck пока нет. Для новой сборки предоставлен `prog/build_linux.sh`, также можно запустить тестовую Linux-сборку в GitHub Actions. Требуется проверка на Steam Deck.
 - Сообщайте о проблемах запуска и сортировки в комментариях Steam Workshop; при необходимости приложите соответствующий журнал и укажите платформу. Личные пути можно скрыть.
 
