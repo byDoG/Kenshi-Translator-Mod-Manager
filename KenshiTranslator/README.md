@@ -1,6 +1,6 @@
 # Kenshi Translator & Mod Manager
 
-**Version:** v1.4.0 — Windows Test Update (2026-12-24)  
+**Version:** v1.4.1 — Windows Test Update (2026-12-24)  
 **Author:** D0G911  
 **Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3572656370  
 **Nexus Mods:** https://www.nexusmods.com/kenshi/mods/1754  
