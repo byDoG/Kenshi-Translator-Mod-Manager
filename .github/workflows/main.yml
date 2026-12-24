@@ -1,11 +1,9 @@
 name: Kenshi Translator source tests
-
 on:
   workflow_dispatch:
   pull_request:
   push:
     branches: [main, test-v1.4.0-smartsort]
-
 jobs:
   source-tests:
     runs-on: ubuntu-22.04
@@ -16,12 +14,52 @@ jobs:
       - name: Check Python source and Linux build script
         run: |
           python3 -c 'import tkinter; print(tkinter.TkVersion)'
-          python3 -m compileall -q 'KenshiTranslator-v1.4 Win+SteamDeck/prog'
-          bash -n 'KenshiTranslator-v1.4 Win+SteamDeck/prog/build_linux.sh'
+          python3 -m compileall -q KenshiTranslator/prog
+          bash -n KenshiTranslator/prog/build_linux.sh
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v
-      - name: Inspect existing legacy Linux binary (not a runtime test)
+      - name: Verify the Windows binary, when present
         run: |
-          file 'KenshiTranslator-v1.4 Win+SteamDeck/prog/KenshiTranslator.bin'
-          sha256sum 'KenshiTranslator-v1.4 Win+SteamDeck/prog/KenshiTranslator.bin'
-          echo 'The legacy BIN needs a Tkinter-enabled rebuild before release.'
+          cd KenshiTranslator/prog
+          if [ -f KenshiTranslator.exe ]; then printf '%s  KenshiTranslator.exe\n' "$(head -n 1 v1.4.0-win.hash.txt)" | sha256sum -c -; else echo 'Windows executable awaiting assembly in the test branch'; fi
+  build-linux:
+    if: github.event_name == 'workflow_dispatch'
+    needs: source-tests
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Linux build environment
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk python3-venv xvfb xauth xdotool
+          python3 -m venv "$RUNNER_TEMP/kt-venv"
+          "$RUNNER_TEMP/kt-venv/bin/python" -m pip install pyinstaller
+      - name: Build Linux test binary
+        run: |
+          source "$RUNNER_TEMP/kt-venv/bin/activate"
+          bash KenshiTranslator/prog/build_linux.sh
+      - name: Linux GUI smoke test
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/smoke/steamapps/common/Kenshi/mods/KenshiTranslator"
+          mkdir -p "$stage"
+          cp -a KenshiTranslator/. "$stage/"
+          cd "$stage/prog"
+          printf '%s\n' '{"language":"English","shortcut":true,"steam":true,"local":true}' > settings.json
+          xvfb-run -a bash -c '
+            set -e
+            ./KenshiTranslator.bin > smoke.log 2>&1 & pid=$!
+            trap "kill $pid 2>/dev/null || true" EXIT
+            for i in $(seq 1 25); do
+              if ! kill -0 "$pid" 2>/dev/null; then cat smoke.log; exit 1; fi
+              if xdotool search --name "Kenshi Translator" >/dev/null 2>&1; then echo "Translator window opened"; exit 0; fi
+              sleep 1
+            done
+            cat smoke.log; exit 1'
+      - name: Upload Linux test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KenshiTranslator-Linux-test
+          path: |
+            KenshiTranslator/prog/KenshiTranslator.bin
+            KenshiTranslator/prog/v1.4.0-linux.hash.txt

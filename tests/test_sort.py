@@ -1,6 +1,6 @@
 import sys, pathlib, tempfile, json, unittest, random
 from unittest.mock import patch
-sys.path.insert(0,str((pathlib.Path(__file__).resolve().parents[1] / 'KenshiTranslator-v1.4 Win+SteamDeck' / 'prog'))); import sort_mods as s
+sys.path.insert(0,str((pathlib.Path(__file__).resolve().parents[1] / 'KenshiTranslator' / 'prog'))); import sort_mods as s
 
 def m(name,tags='Gameplay',dependencies=(),enabled=True): return dict(name=name,tags=tags,dependencies=list(dependencies),enabled=enabled)
 def names(result): return [v['name'] for v in result if 'name' in v and not v.get('dummy')]

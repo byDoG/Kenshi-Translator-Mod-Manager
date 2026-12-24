@@ -1,6 +1,6 @@
 import sys, tempfile, pathlib, os, ctypes, unittest
 from unittest.mock import patch, Mock
-sys.path.insert(0,str((pathlib.Path(__file__).resolve().parents[1] / 'KenshiTranslator-v1.4 Win+SteamDeck' / 'prog')))
+sys.path.insert(0,str((pathlib.Path(__file__).resolve().parents[1] / 'KenshiTranslator' / 'prog')))
 import run_kenshi as r
 class Tests(unittest.TestCase):
  def setUp(self):
