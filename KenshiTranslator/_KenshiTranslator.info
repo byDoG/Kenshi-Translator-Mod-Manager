@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ModData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <id>3572656370</id>
+  <mod>KenshiTranslator</mod>
+  <title>Kenshi Translator &amp; Mod Manager</title>
+  <tags>
+    <string>Translation</string>
+  </tags>
+  <visibility>0</visibility>
+  <lastUpdate>2025-10-10T22:42:18.044013+03:00</lastUpdate>
+</ModData>

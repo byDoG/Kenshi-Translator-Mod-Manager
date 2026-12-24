@@ -380,7 +380,11 @@ class TranslatorApp:
                 with open(all_json, "r", encoding="utf-8") as f:
                     data = json.load(f)
                 self.refresh_mods(data.get("mods", []))
-            self.status.set(LANG["messages"]["12"])
+            status = LANG["messages"]["12"]
+            warnings = getattr(sort_mods, "last_warning_count", 0)
+            if warnings:
+                status += f" | ⚠ {warnings} (sort_mods.log)"
+            self.status.set(status)
         except Exception as e:
             self.status.set(LANG["messages"]["13"].replace("{error}", str(e)))
 

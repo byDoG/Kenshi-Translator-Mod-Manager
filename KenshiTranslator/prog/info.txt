@@ -1,0 +1,25 @@
+# UTF-8
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 4, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable(
+        u'040904B0',
+        [StringStruct(u'CompanyName', u'D0G911'),
+        StringStruct(u'FileDescription', u'Beep!'),
+        StringStruct(u'InternalName', u'KenshiTranslator'),
+        StringStruct(u'OriginalFilename', u'KenshiTranslator.exe'),
+        StringStruct(u'ProductName', u'Kenshi Translator'),
+        StringStruct(u'LegalCopyright', u'© 2025 D0G911. All rights reserved.')])
+      ]),
+    VarFileInfo([VarStruct(u'Translation', [1033, 1200])])
+  ]
+)
